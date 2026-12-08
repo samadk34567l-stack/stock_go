@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "StockGo",
+    "slug": "stockgo-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "stockgo",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#ecfdf5"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "pk.stockgo.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "StockGo lot photo aur QR scan ke liye camera use karta hai.",
+        "NSPhotoLibraryUsageDescription": "StockGo lot photo select karne ke liye gallery use karta hai.",
+        "NSMicrophoneUsageDescription": "StockGo chat voice note ke liye microphone use karta hai."
+      }
+    },
+    "android": {
+      "package": "pk.stockgo.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#ecfdf5"
+      },
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO"
+      ]
+    },
+    "extra": {
+      "apiUrl": ""
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "StockGo ko lot photo aur QR scan ke liye camera chahiye."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "StockGo ko lot photo select karne ke liye gallery access chahiye.",
+          "cameraPermission": "StockGo ko lot photo lene ke liye camera chahiye."
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "StockGo ko chat voice note ke liye microphone chahiye."
+        }
+      ],
+      "expo-notifications"
+    ]
+  }
+}

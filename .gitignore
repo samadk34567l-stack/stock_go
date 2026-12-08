@@ -7,3 +7,23 @@ build/
 logs/
 coverage/
 .DS_Store
+
+# Mobile (Expo / React Native)
+.expo/
+.expo-shared/
+web-build/
+android/.gradle/
+android/app/build/
+android/build/
+ios/Pods/
+ios/build/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.apk
+*.aab
+google-services.json
+GoogleService-Info.plist
