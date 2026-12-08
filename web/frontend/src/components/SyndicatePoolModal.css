@@ -1,0 +1,16 @@
+.sg-syndicate-modal {
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 60px -15px rgba(56, 189, 248, 0.25);
+}
+
+.sg-pool-progress-track {
+  background: #020617;
+  overflow: hidden;
+}
+
+.sg-pool-progress-bar {
+  background: linear-gradient(90deg, #10b981, #06b6d4);
+  transition: width 0.35s ease;
+}
+

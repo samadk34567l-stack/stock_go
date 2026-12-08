@@ -1,0 +1,29 @@
+.sg-auction-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #fffbeb 60%, #fef3c7 100%);
+  box-shadow: 0 12px 32px -10px rgba(245, 158, 11, 0.15);
+}
+
+.sg-auction-card {
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.sg-auction-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+.sg-live-pulse {
+  animation: sgPulseRing 1.6s infinite;
+}
+
+@keyframes sgPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}

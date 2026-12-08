@@ -1,0 +1,7 @@
+.sg-proposal-card {
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.sg-proposal-card:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+}

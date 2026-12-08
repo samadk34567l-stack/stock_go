@@ -1,0 +1,115 @@
+.sg-boarding-pass {
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 2px solid #047857;
+  border-radius: 24px;
+  box-shadow: 0 28px 65px -16px rgba(15, 23, 42, 0.28);
+}
+
+.sg-bp-header {
+  background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+  color: #ffffff;
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.sg-bp-header h3,
+.sg-bp-header span,
+.sg-bp-header p {
+  color: #ffffff !important;
+}
+
+.sg-bp-perforation {
+  border-top: 2px dashed #cbd5e1;
+  margin: 18px 0;
+  position: relative;
+}
+
+.sg-bp-qr-card {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sg-bp-4actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .sg-bp-4actions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sg-bp-action-btn {
+  padding: 12px 10px;
+  border-radius: 14px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all 0.16s ease;
+}
+
+.sg-bp-action-btn.otp {
+  background: #047857;
+  color: #ffffff !important;
+}
+
+.sg-bp-action-btn.chhoot {
+  background: #fffbeb;
+  border-color: #d97706;
+  color: #b45309 !important;
+}
+
+.sg-bp-action-btn.kist {
+  background: #f0f9ff;
+  border-color: #0284c7;
+  color: #0369a1 !important;
+}
+
+.sg-bp-action-btn.defect {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #dc2626 !important;
+}
+
+.sg-bp-action-btn.selected {
+  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.25);
+  transform: translateY(-1px);
+}
+
+.sg-gp-extra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.sg-gp-extra-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

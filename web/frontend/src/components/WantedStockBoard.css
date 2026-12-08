@@ -1,0 +1,13 @@
+.sg-wanted-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #faf5ff 60%, #f3e8ff 100%);
+  box-shadow: 0 12px 32px -10px rgba(147, 51, 234, 0.12);
+}
+
+.sg-wanted-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.sg-wanted-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(168, 85, 247, 0.5);
+}

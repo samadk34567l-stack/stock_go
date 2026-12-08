@@ -1,0 +1,21 @@
+.sg-bigfeatures { max-width: 1180px; margin: 0 auto; padding: 24px; }
+.sg-bigfeatures-hero { background: linear-gradient(135deg, #eff6ff, #ecfdf5); border: 1px solid #bfdbfe; border-radius: 24px; padding: 24px; margin-bottom: 16px; }
+.sg-bigfeatures-hero p { color: #2563eb; font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.sg-bigfeatures-hero h1 { color: #0f172a; font-size: clamp(28px, 4vw, 44px); margin: 6px 0; }
+.sg-bigfeatures-hero span { color: #64748b; }
+.sg-bigfeatures-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.sg-bigfeatures-tabs button, .sg-bigfeatures-form button, .sg-bigfeatures-item button { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; border-radius: 999px; padding: 9px 14px; font-weight: 800; cursor: pointer; margin-right: 6px; }
+.sg-bigfeatures-tabs button.active, .sg-bigfeatures-form button { background: #2563eb; border-color: #2563eb; color: #fff; }
+.sg-bigfeatures-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 22px; padding: 20px; box-shadow: 0 18px 40px rgba(15, 23, 42, .06); }
+.sg-bigfeatures-card h2 { color: #0f172a; margin-top: 0; }
+.sg-bigfeatures-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 14px 0; }
+.sg-bigfeatures-form input, .sg-bigfeatures-form textarea { border: 1px solid #cbd5e1; border-radius: 12px; padding: 11px 12px; font: inherit; }
+.sg-bigfeatures-form textarea { grid-column: span 2; min-height: 88px; }
+.sg-bigfeatures-item { border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; margin-top: 10px; background: #f8fafc; }
+.sg-bigfeatures-item p { color: #475569; margin: 6px 0; }
+.sg-bigfeatures-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.sg-bigfeatures-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+.sg-bigfeatures-stats div { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 16px; padding: 14px; }
+.sg-bigfeatures-stats strong { display: block; color: #1d4ed8; font-size: 20px; }
+.sg-bigfeatures-stats span { color: #475569; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+.sg-bigfeatures-error { color: #dc2626; font-weight: 800; }

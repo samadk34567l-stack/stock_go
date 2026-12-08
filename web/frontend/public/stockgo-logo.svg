@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="sgBgGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="55%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#0D9488" />
+    </linearGradient>
+    <linearGradient id="sgGoldGrad" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <filter id="sgShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#064E3B" flood-opacity="0.28" />
+    </filter>
+  </defs>
+
+  <!-- Outer Rounded Squircle Badge -->
+  <rect x="6" y="6" width="108" height="108" rx="28" fill="url(#sgBgGrad)" />
+  <rect x="9" y="9" width="102" height="102" rx="25" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2" />
+
+  <!-- Circular Barter & Fast Liquidation Orbit Arcs -->
+  <path
+    d="M24 58C24 37.5655 40.5655 21 61 21C74.2 21 85.78 27.92 92.25 38.35"
+    stroke="url(#sgGoldGrad)"
+    stroke-width="5.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M95 27L94.5 41.5L80.5 39"
+    stroke="url(#sgGoldGrad)"
+    stroke-width="5.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <path
+    d="M96 64C96 84.4345 79.4345 101 59 101C45.8 101 34.22 94.08 27.75 83.65"
+    stroke="#A7F3D0"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M25 95L25.5 80.5L39.5 83"
+    stroke="#A7F3D0"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- 3D Isometric Wholesale Carton Box in Center -->
+  <g filter="url(#sgShadow)">
+    <!-- Top Face -->
+    <polygon points="60,31 85,44 60,57 35,44" fill="#FFFFFF" />
+    <!-- Carton Tape Strip on Top -->
+    <polygon points="55,33.5 65,33.5 65,54.5 55,54.5" fill="#FBBF24" opacity="0.9" />
+    <!-- Left Face -->
+    <polygon points="35,44 60,57 60,86 35,73" fill="#E2E8F0" />
+    <!-- Right Face -->
+    <polygon points="85,44 60,57 60,86 85,73" fill="#CBD5E1" />
+    <!-- Upward Fast-Go Arrow on Right Face -->
+    <path d="M68 74L78 68.5V56L68 61.5V74Z" fill="#059669" />
+    <!-- Barcode Lines on Left Face -->
+    <line x1="42" y1="56" x2="42" y2="66" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" />
+    <line x1="46.5" y1="58.5" x2="46.5" y2="68.5" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" />
+    <line x1="51" y1="61" x2="51" y2="71" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" />
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+.sg-auth-hero-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 65%, #ecfdf5 100%);
+  box-shadow: 0 12px 32px -10px rgba(16, 185, 129, 0.12);
+}
+
+.sg-auth-form-card {
+  box-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.08);
+}

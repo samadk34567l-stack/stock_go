@@ -1,0 +1,39 @@
+.sg-wallet-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 55%, #d1fae5 100%);
+  box-shadow: 0 12px 32px -10px rgba(16, 185, 129, 0.14);
+}
+
+.sg-topup-chip {
+  transition: all 0.18s ease;
+}
+
+.sg-topup-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.6);
+}
+
+.sg-ledger-row {
+  transition: background-color 0.15s ease;
+}
+
+.sg-ledger-row:hover {
+  background-color: #f1f5f9;
+}
+
+.sg-credit-card-preview {
+  background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 55%, #ecfdf5 100%);
+  border: 1px solid #6ee7b7;
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: 0 10px 26px -10px rgba(16, 185, 129, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.sg-card-chip {
+  width: 36px;
+  height: 26px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+  border: 1px solid rgba(15, 23, 42, 0.18);
+}

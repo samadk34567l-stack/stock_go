@@ -1,0 +1,15 @@
+.sg-chat-messages-box {
+  height: 340px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.sg-chat-bubble-own {
+  background: linear-gradient(135deg, #10b981, #0d9488);
+  color: #020617;
+}
+
+.sg-chat-bubble-other {
+  background: #1e293b;
+  color: #f1f5f9;
+}

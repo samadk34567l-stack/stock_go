@@ -1,0 +1,13 @@
+.sg-bid-modal-card {
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 60px -15px rgba(16, 185, 129, 0.25);
+}
+
+.sg-quick-bid-chip {
+  transition: all 0.18s ease;
+}
+
+.sg-quick-bid-chip:hover {
+  transform: translateY(-2px);
+}

@@ -1,0 +1,21 @@
+.sg-mandi-hub-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 55%, #f0fdf4 100%);
+  box-shadow: 0 12px 32px -10px rgba(16, 185, 129, 0.14);
+}
+
+.sg-mandi-subtab {
+  transition: all 0.2s ease;
+}
+
+.sg-mandi-subtab:hover {
+  transform: translateY(-1px);
+}
+
+.sg-mandi-feature-card {
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.sg-mandi-feature-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(16, 185, 129, 0.45);
+}
