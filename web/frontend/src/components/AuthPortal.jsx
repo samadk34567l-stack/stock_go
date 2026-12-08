@@ -389,11 +389,13 @@ export default function AuthPortal({
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5"> Bazaar / Mandi Area *
                     </label>
                     <input
-                      type="text"required
+                      type="text"
+                      required
                       value={regData.area}
                       onChange={(e) => setRegData({ ...regData, area: e.target.value })
                       }
-                      placeholder="Jodia Bazaar / Akbari Mandi"className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500"
+                      placeholder="Jodia Bazaar / Akbari Mandi"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                 </div>
@@ -402,16 +404,20 @@ export default function AuthPortal({
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5"> Dukan / Godam Ka Mukammal Pata *
                   </label>
                   <input
-                    type="text"required
+                    type="text"
+                    required
                     value={regData.fullAddress}
                     onChange={(e) => setRegData({ ...regData, fullAddress: e.target.value })
                     }
-                    placeholder="Shop #14, Daryalal Street, Jodia Bazaar"className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500"
+                    placeholder="Shop #14, Daryalal Street, Jodia Bazaar"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500"
                   />
-                </div>} {regData.shopCategory === "Medical" && (
+                </div>
+                {regData.shopCategory === "Medical" && (
                   <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center gap-3">
                     <input
-                      type="checkbox"checked={regData.hasDrugLicense}
+                      type="checkbox"
+                      checked={regData.hasDrugLicense}
                       onChange={(e) => setRegData({
                           ...regData,
                           hasDrugLicense: e.target.checked,

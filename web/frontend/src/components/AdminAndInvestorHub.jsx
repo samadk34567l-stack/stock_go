@@ -11,7 +11,7 @@ export default function AdminAndInvestorHub({
 }) {
   const [searchParams] = useSearchParams();
   const [subTab, setSubTab] = useState("investor");
-  useEffect(() => { stockgoApi.getLaunchReadiness().then((res) => setLaunchReadiness(res.data.readiness)).catch(() => {});
+  useEffect(() => {
     const tab = searchParams.get("tab");
     if (["investor", "kyc", "topups", "telemetry"].includes(tab)) setSubTab(tab);
   }, [searchParams]);
@@ -27,6 +27,14 @@ export default function AdminAndInvestorHub({
   const [launchReadiness, setLaunchReadiness] = useState(null);
 
   const isAdmin = Boolean(user && user.role === "admin");
+
+  useEffect(() => {
+    if (!isAdmin) return;
+    stockgoApi
+      .getLaunchReadiness()
+      .then((res) => setLaunchReadiness(res?.readiness ?? res?.data?.readiness ?? null))
+      .catch(() => {});
+  }, [isAdmin]);
   const adminQuery = String(globalSearch || "").trim().toLowerCase();
   const matchesAdminQuery = (...values) =>
     !adminQuery || values.some((value) => String(value || "").toLowerCase().includes(adminQuery));

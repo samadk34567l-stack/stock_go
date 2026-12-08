@@ -1443,6 +1443,13 @@ export const stockgoApi = {
     if (!res.ok || !data.success) throw new Error(data.message || "Net terms load nahi ho sake!");
     return data;
   },
+
+  getLaunchReadiness: async () => {
+    const res = await fetch(`${API_BASE}/api/gap-features/admin/launch-readiness`, { method: "GET", headers: getHeaders(false) });
+    const data = await parseApiJson(res);
+    if (!res.ok || !data.success) throw new Error(data.message || "Launch readiness load nahi ho saki!");
+    return data;
+  },
   scanQrGatePassOrBatchBarcode: async (scannedCode) => {
     const res = await fetch(`${API_BASE}/api/mobile-app/scan-qr-barcode`, {
       method: "POST",

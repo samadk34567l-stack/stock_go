@@ -41,7 +41,7 @@ function useRun() {
     setLoading(true);
     try {
       const res = await fn();
-      setMessage(res.data.message || ok);
+      setMessage(res?.message || res?.data?.message || ok);
       return res;
     } catch (err) {
       setError(err?.response?.data?.message || err.message || "Action fail ho gaya.");
@@ -125,7 +125,7 @@ export function ManifestClaimsPage() {
   const [claims, setClaims] = useState([]);
   const [form, setForm] = useState({ listingId: "", manifestLine: "", issueType: "Quantity_Mismatch", expectedQuantity: "", observedQuantity: "" });
   const set = (k, v) => setForm((o) => ({ ...o, [k]: v }));
-  const load = async () => { const res = await stockgoApi.getManifestClaims(); setClaims(res.data.claims || []); };
+  const load = async () => { const res = await stockgoApi.getManifestClaims(); setClaims(res?.claims || res?.data?.claims || []); };
   useEffect(() => { load().catch(() => {}); }, []);
   return (
     <main className="page-page">
@@ -173,7 +173,7 @@ export function WatchlistPage() {
   const [items, setItems] = useState([]);
   const [form, setForm] = useState({ targetName: "", listType: "Watch", reason: "" });
   const set = (k, v) => setForm((o) => ({ ...o, [k]: v }));
-  const load = async () => { const res = await stockgoApi.getWatchlist(); setItems(res.data.items || []); };
+  const load = async () => { const res = await stockgoApi.getWatchlist(); setItems(res?.items || res?.data?.items || []); };
   useEffect(() => { load().catch(() => {}); }, []);
   return (
     <main className="page-page">
@@ -270,7 +270,7 @@ export function PhotoDraftsPage() {
           <label>Title hint<input value={form.titleHint} onChange={(e) => set("titleHint", e.target.value)} placeholder="Shampoo 500ml" /></label>
           <label>Category<input value={form.category} onChange={(e) => set("category", e.target.value)} placeholder="Grocery_FMCG" /></label>
           <label>Photo URL<input value={form.photoUrl} onChange={(e) => set("photoUrl", e.target.value)} placeholder="https://... (optional)" /></label>
-          <button disabled={loading} onClick={async () => { const r = await run(() => stockgoApi.createPhotoDraft(form), "Photo draft ban gaya."); if (r) setDraft(r.data.draft); }}>Create photo draft</button>
+          <button disabled={loading} onClick={async () => { const r = await run(() => stockgoApi.createPhotoDraft(form), "Photo draft ban gaya."); if (r) setDraft(r?.draft || r?.data?.draft || null); }}>Create photo draft</button>
         </div>
       </section>
       {draft && (
@@ -289,7 +289,7 @@ export function NetTermsPage() {
   const [terms, setTerms] = useState(null);
   const [error, setError] = useState("");
   useEffect(() => {
-    stockgoApi.getNetTerms().then((r) => setTerms(r.data)).catch((e) => setError(e?.response?.data?.message || e.message));
+    stockgoApi.getNetTerms().then((r) => setTerms(r?.data || r || null)).catch((e) => setError(e?.response?.data?.message || e.message));
   }, []);
   return (
     <main className="page-page">
