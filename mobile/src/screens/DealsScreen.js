@@ -45,8 +45,8 @@ export default function DealsScreen() {
       <Text style={styles.title}>{item.targetListing?.title || "Lot proposal"}</Text>
       <Text style={styles.meta}>Buyer: {item.buyer?.shopName || item.buyer?.ownerName || "Buyer"}</Text>
       <Text style={styles.meta}>Cartons: {item.requestedCartons || 0} • Offer: {money(item.offeredCashAmount)}</Text>
-      <Button title="Accept karein" onPress={() => act(() => api.sellerRespond(item._id, { action: "Accepted" }), "Proposal accept ho gayi.")} />
-      <Button title="Reject karein" variant="danger" onPress={() => act(() => api.sellerRespond(item._id, { action: "Rejected" }), "Proposal reject ho gayi.")} />
+      <Button title="Accept karein" onPress={() => act(() => api.sellerRespond(item._id, { action: "Accept" }), "Proposal accept ho gayi.")} />
+      <Button title="Reject karein" variant="danger" onPress={() => act(() => api.sellerRespond(item._id, { action: "Reject" }), "Proposal reject ho gayi.")} />
     </Card>
   );
 

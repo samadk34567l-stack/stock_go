@@ -75,10 +75,10 @@ export const FEATURES = [
     action: { method: "POST", path: "/api/proposals/barter-swap", button: "Barter offer bhejein", fields: [text("targetListingId", "Target listing ID"), text("barterOfferedListingId", "Your offered listing ID"), num("requestedCartons", "Requested cartons")] },
   }),
   feature("seller-respond", "Seller Response", "Proposal accept, reject ya counter", "deals", "SR", {
-    action: { method: "PUT", path: "/api/proposals/{proposalId}/respond", button: "Response bhejein", fields: [id("proposalId", "Proposal ID"), text("action", "Action", "Accepted / Rejected / Counter"), num("counterCashAmount", "Counter cash PKR")] },
+    action: { method: "PUT", path: "/api/proposals/{proposalId}/respond", button: "Response bhejein", fields: [id("proposalId", "Proposal ID"), text("action", "Action", "Accept / Reject / Counter"), num("counterCashAmount", "Counter cash PKR")] },
   }),
   feature("buyer-counter", "Counter Response", "Counter offer accept ya reject", "deals", "CR", {
-    action: { method: "PUT", path: "/api/proposals/{proposalId}/counter-respond", button: "Counter response bhejein", fields: [id("proposalId", "Proposal ID"), text("action", "Action", "Accepted / Rejected")] },
+    action: { method: "PUT", path: "/api/proposals/{proposalId}/counter-respond", button: "Counter response bhejein", fields: [id("proposalId", "Proposal ID"), text("action", "Action", "Accept / Reject")] },
   }),
   feature("withdraw-deal", "Withdraw Proposal", "Apni offer wapas lein", "deals", "WD", {
     action: { method: "PUT", path: "/api/proposals/{proposalId}/withdraw", button: "Withdraw karein", fields: [id("proposalId", "Proposal ID")] },

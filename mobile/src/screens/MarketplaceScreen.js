@@ -65,29 +65,34 @@ export default function MarketplaceScreen({ navigation }) {
 
   return (
     <Screen>
-      <View style={styles.marketHero}>
-        <Text style={styles.marketHeroKicker}>GLOBAL B2B MARKETPLACE</Text>
-        <Text style={styles.marketHeroTitle}>Verified surplus lots, manifest ke saath.</Text>
-        <Text style={styles.marketHeroText}>Expiry, condition, location aur discount dekh kar bid ya barter karein.</Text>
-      </View>
-      <Title subtitle="Live deadstock aur near-expiry lots search karein.">Marketplace</Title>
-      <View style={styles.categoryChips}>
-        {categories.map((cat) => (
-          <Pressable key={cat.label} onPress={() => setCategory(cat.value)} style={[styles.categoryChip, category === cat.value && styles.categoryChipActive]}>
-            <Text style={[styles.categoryChipText, category === cat.value && styles.categoryChipTextActive]}>{cat.label}</Text>
-          </Pressable>
-        ))}
-      </View>
-      <Field label="Search" value={search} onChangeText={setSearch} placeholder="Lot, brand, batch ya mandi" />
-      <Field label="Category" value={category} onChangeText={setCategory} placeholder="General, Grocery, Medical..." />
-      <Button title="Search karein" onPress={load} loading={loading} />
-      <ErrorText message={error} />
       <FlatList
         data={lots}
         keyExtractor={(item) => String(item._id || item.id)}
         renderItem={renderLot}
         contentContainerStyle={[layout.content, styles.list]}
+        keyboardShouldPersistTaps="handled"
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} />}
+        ListHeaderComponent={
+          <View>
+            <View style={styles.marketHero}>
+              <Text style={styles.marketHeroKicker}>GLOBAL B2B MARKETPLACE</Text>
+              <Text style={styles.marketHeroTitle}>Verified surplus lots, manifest ke saath.</Text>
+              <Text style={styles.marketHeroText}>Expiry, condition, location aur discount dekh kar bid ya barter karein.</Text>
+            </View>
+            <Title subtitle="Live deadstock aur near-expiry lots search karein.">Marketplace</Title>
+            <View style={styles.categoryChips}>
+              {categories.map((cat) => (
+                <Pressable key={cat.label} onPress={() => setCategory(cat.value)} style={[styles.categoryChip, category === cat.value && styles.categoryChipActive]}>
+                  <Text style={[styles.categoryChipText, category === cat.value && styles.categoryChipTextActive]}>{cat.label}</Text>
+                </Pressable>
+              ))}
+            </View>
+            <Field label="Search" value={search} onChangeText={setSearch} placeholder="Lot, brand, batch ya mandi" />
+            <Field label="Category" value={category} onChangeText={setCategory} placeholder="Grocery_FMCG, Medical, Cosmetics, Garments, Electronics" />
+            <Button title="Search karein" onPress={load} loading={loading} />
+            <ErrorText message={error} />
+          </View>
+        }
         ListEmptyComponent={!loading ? <EmptyState title="Koi lot nahi mila" message="Search change karke dobara try karein ya backend par lots post karein." /> : null}
       />
     </Screen>

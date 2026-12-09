@@ -255,20 +255,20 @@ export function EngagementHubScreen({ navigation }) {
             <Field label="Category" value={alertForm.category} onChangeText={(v) => setAlertForm({ ...alertForm, category: v })} />
             <Field label="City" value={alertForm.city} onChangeText={(v) => setAlertForm({ ...alertForm, city: v })} />
             <Field label="Keyword" value={alertForm.keyword} onChangeText={(v) => setAlertForm({ ...alertForm, keyword: v })} />
-            <Button title="Smart Alert save karein" onPress={async () => { await api.createSmartAlert(alertForm); load(); }} />
+            <Button title="Smart Alert save karein" onPress={async () => { try { setError(""); await api.createSmartAlert(alertForm); await load(); } catch (err) { setError(err.message); } }} />
             {alerts.map((alert) => <Text key={alert._id} style={styles.muted}>{alert.title} • {alert.category || "All"} • {alert.city || "All cities"}</Text>)}
           </Card>
         ) : null}
         {tab === "tracking" ? <FeatureList navigation={navigation} ids={["deal-tracking", "incoming-deals", "outgoing-deals", "gatepass"]} /> : null}
         {tab === "trust" ? <FeatureList navigation={navigation} ids={["trust-profile", "credit-score", "zimanat-vouch"]} /> : null}
         {tab === "analytics" ? <View style={styles.stats}><StatCard label="Views" value={analytics?.totalViews ?? "-"} /><StatCard label="Bids" value={analytics?.proposalsReceived ?? "-"} /><StatCard label="Conversion" value={analytics ? `${analytics.conversionPercent}%` : "-"} /></View> : null}
-        {tab === "map" ? nearby.map((entry) => <Card key={entry.listing._id}><Text style={styles.cardTitle}>{entry.listing.title}</Text><Text style={styles.muted}>{entry.distanceLabel} • {entry.sellerArea}, {entry.sellerCity} • {money(entry.listing.askingClearancePrice)}</Text></Card>) : null}
+        {tab === "map" ? nearby.filter((e) => e?.listing?._id).map((entry) => <Card key={entry.listing._id}><Text style={styles.cardTitle}>{entry.listing.title}</Text><Text style={styles.muted}>{entry.distanceLabel} • {entry.sellerArea}, {entry.sellerCity} • {money(entry.listing.askingClearancePrice)}</Text></Card>) : null}
         {tab === "referrals" ? (
           <Card>
             <Text style={styles.cardTitle}>Code: {referral?.referralCode || user?.referralCode || "-"}</Text>
             <Text style={styles.muted}>Points: {referral?.referralPoints || 0}</Text>
             <Field label="Referral code" value={referralCode} onChangeText={setReferralCode} />
-            <Button title="Code apply karein" onPress={async () => { await api.applyReferralCode(referralCode); load(); }} />
+            <Button title="Code apply karein" onPress={async () => { try { setError(""); await api.applyReferralCode(referralCode); await load(); } catch (err) { setError(err.message); } }} />
           </Card>
         ) : null}
         {tab === "language" ? <Card><Button title="English" variant={language === "en" ? "primary" : "secondary"} onPress={() => setLanguage("en")} /><Button title="Roman Urdu" variant={language === "ur" ? "primary" : "secondary"} onPress={() => setLanguage("ur")} /></Card> : null}
