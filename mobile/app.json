@@ -29,7 +29,7 @@
       ]
     },
     "extra": {
-      "apiUrl": ""
+      "apiUrl": "https://stockgo-backend-production.up.railway.app"
     },
     "plugins": [
       [
