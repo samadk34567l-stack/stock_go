@@ -99,13 +99,13 @@ export const FEATURES = [
   }),
   feature("partial-pickup", "Partial Pickup", "Carton pickup trips record karein", "deals", "PP", {
     load: { method: "GET", path: "/api/partial-pickup/trips/{proposalId}", fields: [id("proposalId", "Proposal ID")] },
-    action: { method: "POST", path: "/api/partial-pickup/record-trip/{proposalId}", button: "Trip record karein", fields: [id("proposalId", "Proposal ID"), num("cartonsPickedInThisTrip", "Picked cartons"), text("vehicleNumber", "Vehicle number")] },
+    action: { method: "POST", path: "/api/partial-pickup/record-trip/{proposalId}", button: "Trip record karein", fields: [id("proposalId", "Proposal ID"), num("cartonsPickedInThisTrip", "Picked cartons"), text("vehicleNote", "Vehicle / Driver note", "Suzuki KHI-1234")] },
   }),
   feature("transit-takaful", "Transit Takaful", "Shipment cover activate karein", "deals", "TT", {
-    action: { method: "POST", path: "/api/transit-takaful/activate/{proposalId}", button: "Takaful activate karein", fields: [id("proposalId", "Proposal ID"), text("coverType", "Cover type", "Standard")] },
+    action: { method: "POST", path: "/api/transit-takaful/activate/{proposalId}", button: "Takaful activate karein", fields: [id("proposalId", "Proposal ID")] },
   }),
   feature("pickup-window", "Pickup Window", "Bazaar pickup time set karein", "deals", "PW", {
-    action: { method: "POST", path: "/api/bazaar-pickup-window/configure/{proposalId}", button: "Window save karein", fields: [id("proposalId", "Proposal ID"), text("pickupDate", "Pickup date", "YYYY-MM-DD"), text("pickupTime", "Pickup time", "10:00")] },
+    action: { method: "POST", path: "/api/bazaar-pickup-window/configure/{proposalId}", button: "Window save karein", fields: [id("proposalId", "Proposal ID"), text("bazaarZone", "Bazaar zone", "Jodia_Bazaar_Karachi"), text("allowedPickupSlot", "Pickup slot", "Morning_Suzuki_7AM_To_11AM")] },
   }),
   feature("tax-certificate", "Tax Certificate", "Liquidation certificate dekhein", "deals", "TX", {
     load: { method: "GET", path: "/api/tax-certificate/{proposalId}/liquidation-certificate", fields: [id("proposalId", "Proposal ID")] },
@@ -137,53 +137,53 @@ export const FEATURES = [
   }),
 
   feature("seasonal-mela", "Seasonal Mela", "Ramzan/Eid clearance events", "mandi", "SM", {
-    load: { method: "GET", path: "/api/seasonal-mela/feed", fields: [query("seasonType", "Season type", "Ramzan")] },
-    action: { method: "POST", path: "/api/seasonal-mela/enroll/{listingId}", button: "Mela enroll karein", fields: [id("listingId", "Listing ID"), text("seasonType", "Season type", "Ramzan"), num("melaDiscountPercent", "Mela discount %")] },
+    load: { method: "GET", path: "/api/seasonal-mela/feed", fields: [query("seasonType", "Season type", "Ramzan_Eid_Bachat_Mela")] },
+    action: { method: "POST", path: "/api/seasonal-mela/enroll/{listingId}", button: "Mela enroll karein", fields: [id("listingId", "Listing ID"), text("seasonType", "Season type", "Ramzan_Eid_Bachat_Mela"), num("extraMelaDiscountPercent", "Extra mela discount %", "10")] },
   }),
   feature("bonus-schemes", "Bonus Schemes", "10+1 carton schemes", "mandi", "BN", {
     load: { method: "GET", path: "/api/bonus-scheme/feed" },
-    action: { method: "POST", path: "/api/bonus-scheme/attach/{listingId}", button: "Scheme attach karein", fields: [id("listingId", "Listing ID"), text("schemeTitle", "Scheme title", "10+1"), num("buyCartons", "Buy cartons"), num("freeCartons", "Free cartons")] },
+    action: { method: "POST", path: "/api/bonus-scheme/attach/{listingId}", button: "Scheme attach karein", fields: [id("listingId", "Listing ID"), num("buyCartonsQty", "Buy cartons qty", "10"), num("freeBonusCartonsQty", "Free bonus cartons", "1"), num("extraCashRebatePKR", "Extra cash rebate PKR", "0")] },
   }),
   feature("godam-pallets", "Godam Pallets", "Mixed clearance pallets", "mandi", "GP", {
     load: { method: "GET", path: "/api/godam-safai-pallets/feed" },
-    action: { method: "POST", path: "/api/godam-safai-pallets/create/{listingId}", button: "Pallet banayein", fields: [id("listingId", "Listing ID"), text("palletTitle", "Pallet title"), num("discountPercent", "Discount %")] },
+    action: { method: "POST", path: "/api/godam-safai-pallets/create/{listingId}", button: "Pallet banayein", fields: [id("listingId", "Listing ID"), text("palletTitle", "Pallet title"), num("flatGodamSafaiPricePKR", "Flat pallet price PKR")] },
   }),
   feature("cold-chain", "Cold-Chain Vault", "Chiller-verified lots", "mandi", "CC", {
     load: { method: "GET", path: "/api/cold-chain-vault/feed" },
-    action: { method: "POST", path: "/api/cold-chain-vault/certify/{listingId}", button: "Cold-chain certify karein", fields: [id("listingId", "Listing ID"), num("temperatureCelsius", "Temperature C"), text("chillerName", "Chiller name")] },
+    action: { method: "POST", path: "/api/cold-chain-vault/certify/{listingId}", button: "Cold-chain certify karein", fields: [id("listingId", "Listing ID"), num("currentRecordedTempCelsius", "Temperature C", "4"), text("storageZoneType", "Storage zone", "Chiller_2C_To_8C")] },
   }),
   feature("port-export", "Port & Export", "Containers & export leftovers", "mandi", "PE", {
     load: { method: "GET", path: "/api/port-containers/feed" },
-    action: { method: "POST", path: "/api/port-containers/register/{listingId}", button: "Container register karein", fields: [id("listingId", "Listing ID"), text("containerNumber", "Container number"), text("portName", "Port name", "Karachi Port")] },
+    action: { method: "POST", path: "/api/port-containers/register/{listingId}", button: "Container register karein", fields: [id("listingId", "Listing ID"), text("customsGdReferenceNo", "Customs GD / Container ref", "GD-KHI-2026-991"), text("portTerminalName", "Port terminal", "Karachi_Port_Kemari")] },
   }),
   feature("export-leftovers", "Export Leftovers", "Export leftover lots tag karein", "mandi", "EX", {
     load: { method: "GET", path: "/api/export-leftovers/feed" },
-    action: { method: "POST", path: "/api/export-leftovers/tag/{listingId}", button: "Export tag karein", fields: [id("listingId", "Listing ID"), text("exportCountry", "Export country")] },
+    action: { method: "POST", path: "/api/export-leftovers/tag/{listingId}", button: "Export tag karein", fields: [id("listingId", "Listing ID"), text("industrialZone", "Industrial zone", "Karachi_SITE_Area"), text("surplusClassification", "Surplus type", "Fresh_Export_Overrun_A_Grade")] },
   }),
   feature("standing-supply", "Standing Supply", "Regular supply contracts", "mandi", "SS", {
     load: { method: "GET", path: "/api/standing-supply/my-contracts" },
-    action: { method: "POST", path: "/api/standing-supply/create", button: "Contract banayein", fields: [text("title", "Contract title"), text("category", "Category"), num("cartonsPerMonth", "Cartons per month"), text("city", "City")] },
+    action: { method: "POST", path: "/api/standing-supply/create", button: "Contract banayein", fields: [text("category", "Category", "Grocery_FMCG"), num("monthlyCartonsCommitment", "Monthly cartons", "50"), num("monthlyBudgetPKR", "Monthly budget PKR", "100000"), num("minRequiredDiscountPercent", "Min discount %", "35")] },
   }),
   feature("damp-stalls", "Damp & Weekly Stalls", "Flash deals & bazar stalls", "mandi", "DW", {
     load: { method: "GET", path: "/api/outer-box-damp/feed" },
-    action: { method: "POST", path: "/api/outer-box-damp/register/{listingId}", button: "Damp deal register karein", fields: [id("listingId", "Listing ID"), num("discountPercent", "Discount %")] },
+    action: { method: "POST", path: "/api/outer-box-damp/register/{listingId}", button: "Damp deal register karein", fields: [id("listingId", "Listing ID"), text("innerProductPackagingType", "Inner packaging", "Sealed_Plastic_Bottles_Jars"), num("emergencyEvacuationHours", "Evacuation hours", "24")] },
   }),
   feature("weekly-stalls", "Weekly Bazar Stalls", "Weekly stall enroll karein", "mandi", "WB", {
     load: { method: "GET", path: "/api/weekly-bazar-stalls/feed" },
-    action: { method: "POST", path: "/api/weekly-bazar-stalls/enroll/{listingId}", button: "Stall enroll karein", fields: [id("listingId", "Listing ID"), text("stallDay", "Stall day", "Friday"), text("city", "City")] },
+    action: { method: "POST", path: "/api/weekly-bazar-stalls/enroll/{listingId}", button: "Stall enroll karein", fields: [id("listingId", "Listing ID"), text("targetBazarType", "Bazar type", "Jumma_Itwar_Bachat_Bazar"), num("microPackPricePKR", "Micro pack price PKR", "8500")] },
   }),
   feature("badges-samples", "Badges & Samples", "DRAP/halal badges, samples, replacements", "mandi", "BG", {
     action: { method: "POST", path: "/api/drap-halal-badge/submit/{listingId}", button: "Badge submit karein", fields: [id("listingId", "Listing ID"), text("complianceAuthority", "Authority", "DRAP"), text("registrationOrInvoiceNumber", "Registration/invoice no"), text("manufacturerOrDistributorName", "Manufacturer/distributor")] },
   }),
   feature("company-replacement", "Company Replacement", "Replacement note issue karein", "mandi", "CR", {
-    action: { method: "POST", path: "/api/company-replacement/issue/{listingId}", button: "Replacement issue karein", fields: [id("listingId", "Listing ID"), text("reason", "Reason")] },
+    action: { method: "POST", path: "/api/company-replacement/issue/{listingId}", button: "Replacement issue karein", fields: [id("listingId", "Listing ID"), text("companyBrandName", "Company brand name", "Official Distributor Brand"), num("unsoldReturnGuaranteePercent", "Return guarantee %", "50")] },
   }),
   feature("sample-trial", "Sample Trial", "Sample carton order karein", "mandi", "ST", {
-    action: { method: "POST", path: "/api/sample-trial/order-sample/{listingId}", button: "Sample order karein", fields: [id("listingId", "Listing ID"), num("sampleCartons", "Sample cartons", "1")] },
+    action: { method: "POST", path: "/api/sample-trial/order-sample/{listingId}", button: "Sample order karein", fields: [id("listingId", "Listing ID"), num("sampleCartonsQty", "Sample cartons qty", "1")] },
   }),
   feature("booker-vouch-esg", "Booker, Vouch & ESG", "Commissions, trust vouches, carbon ledger", "mandi", "BV", {
     load: { method: "GET", path: "/api/carbon-credits/ledger" },
-    action: { method: "POST", path: "/api/mandi-booker/tag-listing/{listingId}", button: "Booker tag karein", fields: [id("listingId", "Listing ID"), text("bookerName", "Booker name"), text("bookerPhone", "Booker phone")] },
+    action: { method: "POST", path: "/api/mandi-booker/tag-listing/{listingId}", button: "Booker tag karein", fields: [id("listingId", "Listing ID"), text("mandiArea", "Mandi area", "Jodia Bazaar"), text("bookerPhone", "Booker phone")] },
   }),
   feature("booker-earnings", "Booker Earnings", "Commission earnings dekhein", "mandi", "BE", {
     load: { method: "GET", path: "/api/mandi-booker/earnings", fields: [query("bookerPhone", "Booker phone")] },
@@ -191,16 +191,16 @@ export const FEATURES = [
   }),
   feature("zimanat-vouch", "Zimanat Vouch", "Shop trust vouch dein/dekhein", "mandi", "ZV", {
     load: { method: "GET", path: "/api/mandi-zimanat/shop/{shopId}", fields: [id("shopId", "Shop ID")] },
-    action: { method: "POST", path: "/api/mandi-zimanat/vouch/{endorsedShopId}", button: "Vouch dein", fields: [id("endorsedShopId", "Endorsed shop ID"), text("vouchNote", "Vouch note")] },
+    action: { method: "POST", path: "/api/mandi-zimanat/vouch/{endorsedShopId}", button: "Vouch dein", fields: [id("endorsedShopId", "Endorsed shop ID"), text("bazaarName", "Bazaar name", "Jodia Bazaar"), text("zimanatNote", "Zimanat note")] },
   }),
 
   feature("vip-sniper", "VIP & Sniper Bot", "Early access & auto-buy rules", "ai", "VIP", {
     load: { method: "GET", path: "/api/vip-subscriptions/early-access-feed" },
-    action: { method: "POST", path: "/api/vip-subscriptions/subscribe", button: "VIP subscribe karein", fields: [text("planTier", "Plan tier", "VIP")] },
+    action: { method: "POST", path: "/api/vip-subscriptions/subscribe", button: "VIP subscribe karein", fields: [text("planTier", "Plan tier", "Silver_Pro_3K")] },
   }),
   feature("sniper-rules", "Sniper Rules", "Auto-buy rules set karein", "ai", "SN", {
     load: { method: "GET", path: "/api/sniper-bot/my-rules" },
-    action: { method: "POST", path: "/api/sniper-bot/configure", button: "Sniper rule save karein", fields: [text("category", "Category"), num("maxPricePKR", "Max price PKR"), num("minDiscountPercent", "Min discount %")] },
+    action: { method: "POST", path: "/api/sniper-bot/configure", button: "Sniper rule save karein", fields: [text("category", "Category", "Grocery_FMCG"), num("maxBudgetPKR", "Max budget PKR"), num("minDiscountPercent", "Min discount %", "40")] },
   }),
   feature("ai-price", "AI Price", "Fair clearance price predict karein", "ai", "AI", {
     action: { method: "POST", path: "/api/ai-pricing-match/predict-price", button: "Price predict karein", fields: [text("category", "Category", "Grocery_FMCG"), text("stockType", "Stock type", "Near_Expiry"), num("originalWholesaleValue", "Wholesale value"), text("expiryDate", "Expiry date", "YYYY-MM-DD"), text("conditionGrade", "Condition grade", "Grade_A_Sealed")] },
@@ -213,7 +213,7 @@ export const FEATURES = [
   }),
   feature("factory-outlet", "Factory Outlet & QR", "Factory lots aur batch recall", "ai", "FO", {
     load: { method: "GET", path: "/api/brand-factory-outlet/corporate-factory/feed" },
-    action: { method: "POST", path: "/api/brand-factory-outlet/brand-recall/execute", button: "Batch recall karein", fields: [text("batchNumber", "Batch number"), text("reason", "Recall reason")] },
+    action: { method: "POST", path: "/api/brand-factory-outlet/brand-recall/execute", button: "Batch recall karein", fields: [text("batchNumber", "Batch number"), num("buyBackPercentageOfOriginal", "Buyback % of original", "80")] },
   }),
 
   feature("admin-analytics", "Admin Analytics", "Platform revenue aur overview", "admin", "AA", { adminOnly: true, load: { method: "GET", path: "/api/admin/analytics" } }),
