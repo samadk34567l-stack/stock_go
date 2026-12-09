@@ -144,8 +144,13 @@ export default function FeatureScreen({ route }) {
   }, [feature, values]);
 
   useEffect(() => {
+    if (!feature?.load) return;
+    const loadFields = feature.load.fields || [];
+    if (loadFields.some((f) => f.pathParam)) return;
     load();
-  }, [load]);
+    // Only auto-load once when opening a feature screen; user taps Load/Submit after typing filters.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [feature?.id]);
 
   if (!feature) {
     return (

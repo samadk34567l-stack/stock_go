@@ -51,9 +51,11 @@ export const roleLabel = (role) => {
   const labels = {
     admin: "Admin",
     verified_shopkeeper: "Shopkeeper",
+    pending_user: "Pending KYC",
     pending_kyc: "Pending KYC",
+    bulk_liquidator: "Bulk Liquidator",
     wholesaler_liquidator: "Wholesaler",
     corporate_brand_factory: "Factory / Brand",
-    };
+  };
   return labels[role] || "StockGo User";
 };

@@ -5,7 +5,7 @@ import { useAuth } from "../AuthContext";
 import { Button, Card, EmptyState, ErrorText, FeatureRow, Field, Screen, SectionHeader, StatCard, Title } from "../components";
 import { getFeature } from "../features";
 import { useLanguage } from "../LanguageContext";
-import { colors, money } from "../theme";
+import { colors, layout, money } from "../theme";
 
 const openFeature = (navigation, featureId) => {
   const feature = getFeature(featureId);
@@ -20,10 +20,10 @@ const openFeature = (navigation, featureId) => {
   navigation.navigate("FeatureDetail", { featureId });
 };
 
-function FeatureList({ navigation, ids }) {
+function FeatureList({ navigation, ids = [] }) {
   return (
     <>
-      {ids.map((id) => {
+      {(ids || []).map((id) => {
         const feature = getFeature(id);
         if (!feature) return null;
         return (
@@ -92,6 +92,7 @@ export function MandiHubScreen({ navigation }) {
     schemes: ["bonus-schemes"],
     pallets: ["godam-pallets"],
     coldchain: ["cold-chain"],
+    logistics: ["partial-pickup", "transit-takaful", "pickup-window"],
   };
   return (
     <Screen>
@@ -482,19 +483,28 @@ export function BigFeaturesScreen() {
 
   useEffect(() => { load(); }, [load]);
 
+  const runSafe = async (fn) => {
+    try {
+      setError("");
+      await fn();
+    } catch (err) {
+      setError(err?.message || "Action fail ho gaya.");
+    }
+  };
+
   return (
     <Screen>
       <ScrollView contentContainerStyle={layout.content}>
         <Title subtitle="B-Stock style tools: manifest, auto-bid, freight, storefronts aur follow shop.">Big Marketplace Features</Title>
         <Tabs tabs={[{ id: "manifest", label: "Manifest" }, { id: "autobid", label: "Auto-Bid" }, { id: "freight", label: "Freight" }, { id: "storefronts", label: "Storefronts" }, { id: "follow", label: "Follow" }, { id: "calendar", label: "Calendar" }, { id: "rfq", label: "RFQ" }, { id: "reels", label: "Reels" }, { id: "live", label: "Live" }, { id: "saved", label: "Saved" }]} active={tab} onChange={setTab} />
-        <ErrorText>{error}</ErrorText>
+        <ErrorText message={error} />
         {tab === "manifest" ? (
           <Card>
             <Field label="Listing ID" value={manifestForm.listingId} onChangeText={(v) => setManifestForm({ ...manifestForm, listingId: v })} />
             <Field label="Pallet type" value={manifestForm.palletType} onChangeText={(v) => setManifestForm({ ...manifestForm, palletType: v })} />
             <Field label="Manifest lines" value={manifestForm.manifestText} onChangeText={(v) => setManifestForm({ ...manifestForm, manifestText: v })} multiline />
-            <Button title="Manifest dekhein" variant="secondary" onPress={async () => setManifest(await api.getManifest(manifestForm.listingId))} />
-            <Button title="Manifest save karein" onPress={async () => setManifest(await api.updateManifest(manifestForm.listingId, manifestForm))} />
+            <Button title="Manifest dekhein" variant="secondary" onPress={() => runSafe(async () => setManifest(await api.getManifest(manifestForm.listingId)))} />
+            <Button title="Manifest save karein" onPress={() => runSafe(async () => setManifest(await api.updateManifest(manifestForm.listingId, manifestForm)))} />
             {manifest ? <Text style={styles.muted}>Total items {manifest.totalItems} • Retail {money(manifest.totalRetailValuePKR)}</Text> : null}
           </Card>
         ) : null}
@@ -503,7 +513,7 @@ export function BigFeaturesScreen() {
             <Field label="Auction listing ID" value={autoBidForm.listingId} onChangeText={(v) => setAutoBidForm({ ...autoBidForm, listingId: v })} />
             <Field label="Max bid PKR" value={autoBidForm.maxBidPKR} onChangeText={(v) => setAutoBidForm({ ...autoBidForm, maxBidPKR: v })} keyboardType="numeric" />
             <Field label="Increment PKR" value={autoBidForm.incrementPKR} onChangeText={(v) => setAutoBidForm({ ...autoBidForm, incrementPKR: v })} keyboardType="numeric" />
-            <Button title="Auto-bid set karein" onPress={async () => { await api.setAutoBid(autoBidForm); load(); }} />
+            <Button title="Auto-bid set karein" onPress={() => runSafe(async () => { await api.setAutoBid(autoBidForm); await load(); })} />
             {autoBids.map((bid) => <Text key={bid._id} style={styles.muted}>{bid.listing?.title || bid.listing} • Max {money(bid.maxBidPKR)}</Text>)}
           </Card>
         ) : null}
@@ -513,7 +523,7 @@ export function BigFeaturesScreen() {
             <Field label="To city" value={freightForm.toCity} onChangeText={(v) => setFreightForm({ ...freightForm, toCity: v })} />
             <Field label="Cartons" value={freightForm.cartons} onChangeText={(v) => setFreightForm({ ...freightForm, cartons: v })} keyboardType="numeric" />
             <Field label="Vehicle" value={freightForm.vehicleType} onChangeText={(v) => setFreightForm({ ...freightForm, vehicleType: v })} />
-            <Button title="Freight quote lein" onPress={async () => setFreightQuote((await api.createFreightQuote(freightForm)).freightQuote)} />
+            <Button title="Freight quote lein" onPress={() => runSafe(async () => setFreightQuote((await api.createFreightQuote(freightForm)).freightQuote))} />
             {freightQuote ? <Text style={styles.muted}>{freightQuote.distanceKm} km • Total {money(freightQuote.totalCostPKR)}</Text> : null}
           </Card>
         ) : null}
@@ -521,15 +531,15 @@ export function BigFeaturesScreen() {
           <Card key={shop._id}>
             <Text style={styles.cardTitle}>{shop.officialBrandTitle || shop.shopName}</Text>
             <Text style={styles.muted}>{shop.area}, {shop.city} • {shop.activeListings} lots • {shop.followers} followers</Text>
-            <Button title="Follow karein" variant="secondary" onPress={async () => { await api.followShop(shop._id); load(); }} />
+            <Button title="Follow karein" variant="secondary" onPress={() => runSafe(async () => { await api.followShop(shop._id); await load(); })} />
           </Card>
         )) : null}
         {tab === "follow" ? <Text style={styles.muted}>Following: {following.length} shops</Text> : null}
         {tab === "calendar" ? <Card>{(calendar.endingSoon || []).map((item) => <Text key={item.listingId} style={styles.muted}>Ending soon: {item.title} • {money(item.currentHighestBidPKR)}</Text>)}{(calendar.upcoming || []).map((item) => <Text key={item.listingId} style={styles.muted}>Upcoming: {item.title}</Text>)}</Card> : null}
-        {tab === "rfq" ? <Card><Field label="RFQ demand ID" value={rfqForm.demandId} onChangeText={(v) => setRfqForm({ ...rfqForm, demandId: v })} /><Field label="Quote price PKR" value={rfqForm.quotePricePKR} onChangeText={(v) => setRfqForm({ ...rfqForm, quotePricePKR: v })} keyboardType="numeric" /><Field label="Cartons" value={rfqForm.cartons} onChangeText={(v) => setRfqForm({ ...rfqForm, cartons: v })} keyboardType="numeric" /><Button title="Quote bhejein" onPress={async () => { await api.createRfqQuote(rfqForm.demandId, rfqForm); setRfqQuotes((await api.getRfqQuotes(rfqForm.demandId)).quotes || []); }} />{rfqQuotes.map((quote) => <Text key={quote._id} style={styles.muted}>{money(quote.quotePricePKR)} • {quote.status}</Text>)}</Card> : null}
-        {tab === "reels" ? <Card><Field label="Listing ID" value={reelForm.listingId} onChangeText={(v) => setReelForm({ ...reelForm, listingId: v })} /><Field label="Photo/video URL" value={reelForm.mediaUrl} onChangeText={(v) => setReelForm({ ...reelForm, mediaUrl: v })} /><Field label="Caption" value={reelForm.caption} onChangeText={(v) => setReelForm({ ...reelForm, caption: v })} /><Button title="Reel lagayein" onPress={async () => { await api.createLotReel(reelForm); load(); }} />{reels.map((reel) => <Text key={reel._id} style={styles.muted}>{reel.caption} • {reel.viewsCount} views</Text>)}</Card> : null}
-        {tab === "live" ? <Card><Field label="Live title" value={liveForm.title} onChangeText={(v) => setLiveForm({ ...liveForm, title: v })} /><Field label="Listing ID" value={liveForm.listingId} onChangeText={(v) => setLiveForm({ ...liveForm, listingId: v })} /><Button title="Live session banayein" onPress={async () => { await api.createLiveSellingSession(liveForm); load(); }} />{liveSessions.map((session) => <Text key={session._id} style={styles.muted}>{session.title} • {session.status}</Text>)}</Card> : null}
-        {tab === "saved" ? <Card>{savedLots.map((listing) => <View key={listing._id}><Text style={styles.cardTitle}>{listing.title}</Text><Button title="Share text banayein" variant="secondary" onPress={async () => setShareText((await api.getShareLot(listing._id)).shareText)} /></View>)}{shareText ? <Text style={styles.muted}>{shareText}</Text> : null}</Card> : null}
+        {tab === "rfq" ? <Card><Field label="RFQ demand ID" value={rfqForm.demandId} onChangeText={(v) => setRfqForm({ ...rfqForm, demandId: v })} /><Field label="Quote price PKR" value={rfqForm.quotePricePKR} onChangeText={(v) => setRfqForm({ ...rfqForm, quotePricePKR: v })} keyboardType="numeric" /><Field label="Cartons" value={rfqForm.cartons} onChangeText={(v) => setRfqForm({ ...rfqForm, cartons: v })} keyboardType="numeric" /><Button title="Quote bhejein" onPress={() => runSafe(async () => { await api.createRfqQuote(rfqForm.demandId, rfqForm); setRfqQuotes((await api.getRfqQuotes(rfqForm.demandId)).quotes || []); })} />{rfqQuotes.map((quote) => <Text key={quote._id} style={styles.muted}>{money(quote.quotePricePKR)} • {quote.status}</Text>)}</Card> : null}
+        {tab === "reels" ? <Card><Field label="Listing ID" value={reelForm.listingId} onChangeText={(v) => setReelForm({ ...reelForm, listingId: v })} /><Field label="Photo/video URL" value={reelForm.mediaUrl} onChangeText={(v) => setReelForm({ ...reelForm, mediaUrl: v })} /><Field label="Caption" value={reelForm.caption} onChangeText={(v) => setReelForm({ ...reelForm, caption: v })} /><Button title="Reel lagayein" onPress={() => runSafe(async () => { await api.createLotReel(reelForm); await load(); })} />{reels.map((reel) => <Text key={reel._id} style={styles.muted}>{reel.caption} • {reel.viewsCount} views</Text>)}</Card> : null}
+        {tab === "live" ? <Card><Field label="Live title" value={liveForm.title} onChangeText={(v) => setLiveForm({ ...liveForm, title: v })} /><Field label="Listing ID" value={liveForm.listingId} onChangeText={(v) => setLiveForm({ ...liveForm, listingId: v })} /><Button title="Live session banayein" onPress={() => runSafe(async () => { await api.createLiveSellingSession(liveForm); await load(); })} />{liveSessions.map((session) => <Text key={session._id} style={styles.muted}>{session.title} • {session.status}</Text>)}</Card> : null}
+        {tab === "saved" ? <Card>{savedLots.map((listing) => <View key={listing._id}><Text style={styles.cardTitle}>{listing.title}</Text><Button title="Share text banayein" variant="secondary" onPress={() => runSafe(async () => setShareText((await api.getShareLot(listing._id)).shareText))} /></View>)}{shareText ? <Text style={styles.muted}>{shareText}</Text> : null}</Card> : null}
       </ScrollView>
     </Screen>
   );

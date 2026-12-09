@@ -50,7 +50,7 @@ export function SignupScreen({ navigation }) {
     email: "",
     phone: "",
     password: "",
-    shopCategory: "General",
+    shopCategory: "Grocery_FMCG",
     city: "",
     area: "",
     fullAddress: "",
@@ -83,7 +83,7 @@ export function SignupScreen({ navigation }) {
           <Field label="Email" value={form.email} onChangeText={set("email")} autoCapitalize="none" keyboardType="email-address" placeholder="shop@example.com" />
           <Field label="Phone" value={form.phone} onChangeText={set("phone")} keyboardType="phone-pad" placeholder="03xx xxxxxxx" />
           <Field label="Password" value={form.password} onChangeText={setPasswordSafe(set)} secureTextEntry placeholder="Strong password" />
-          <Field label="Shop category" value={form.shopCategory} onChangeText={set("shopCategory")} placeholder="General, Grocery, Medical..." />
+          <Field label="Shop category" value={form.shopCategory} onChangeText={set("shopCategory")} placeholder="Grocery_FMCG, Medical, Cosmetics, Garments, Electronics" />
           <Field label="City" value={form.city} onChangeText={set("city")} placeholder="Karachi" />
           <Field label="Area" value={form.area} onChangeText={set("area")} placeholder="Saddar" />
           <Field label="Full address" value={form.fullAddress} onChangeText={set("fullAddress")} placeholder="Shop address" />

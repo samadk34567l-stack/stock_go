@@ -29,7 +29,7 @@ export const FEATURES = [
   }),
   feature("wanted-stock", "Wanted Stock", "Post demand, find sellers", "marketplace", "WS", { screen: "WantedStock",
     load: { method: "GET", path: "/api/wanted-stock-demand/wanted/board", fields: [query("search", "Search"), query("category", "Category")] },
-    action: { method: "POST", path: "/api/wanted-stock-demand/wanted/create", button: "Demand post karein", fields: [text("title", "Demand title"), text("category", "Category", "General"), num("requiredCartons", "Required cartons"), text("city", "City"), num("maxBudgetPKR", "Max budget PKR"), text("notes", "Notes")] },
+    action: { method: "POST", path: "/api/wanted-stock-demand/wanted/create", button: "Demand post karein", fields: [text("title", "Demand title"), text("category", "Category", "Grocery_FMCG"), num("neededCartons", "Needed cartons"), text("city", "City", "Karachi"), text("area", "Area", "Jodia Bazaar"), num("maxBudgetPKR", "Max budget PKR")] },
   }),
   feature("syndicate", "Group Buy Syndicate", "Split big lots with other shops", "marketplace", "GB", {
     load: { method: "GET", path: "/api/group-buy-syndicate/{listingId}/syndicate-status", fields: [id("listingId", "Listing ID")] },
@@ -99,7 +99,7 @@ export const FEATURES = [
   }),
   feature("partial-pickup", "Partial Pickup", "Carton pickup trips record karein", "deals", "PP", {
     load: { method: "GET", path: "/api/partial-pickup/trips/{proposalId}", fields: [id("proposalId", "Proposal ID")] },
-    action: { method: "POST", path: "/api/partial-pickup/record-trip/{proposalId}", button: "Trip record karein", fields: [id("proposalId", "Proposal ID"), num("pickedCartons", "Picked cartons"), text("vehicleNumber", "Vehicle number")] },
+    action: { method: "POST", path: "/api/partial-pickup/record-trip/{proposalId}", button: "Trip record karein", fields: [id("proposalId", "Proposal ID"), num("cartonsPickedInThisTrip", "Picked cartons"), text("vehicleNumber", "Vehicle number")] },
   }),
   feature("transit-takaful", "Transit Takaful", "Shipment cover activate karein", "deals", "TT", {
     action: { method: "POST", path: "/api/transit-takaful/activate/{proposalId}", button: "Takaful activate karein", fields: [id("proposalId", "Proposal ID"), text("coverType", "Cover type", "Standard")] },
@@ -203,7 +203,7 @@ export const FEATURES = [
     action: { method: "POST", path: "/api/sniper-bot/configure", button: "Sniper rule save karein", fields: [text("category", "Category"), num("maxPricePKR", "Max price PKR"), num("minDiscountPercent", "Min discount %")] },
   }),
   feature("ai-price", "AI Price", "Fair clearance price predict karein", "ai", "AI", {
-    action: { method: "POST", path: "/api/ai-pricing-match/predict-price", button: "Price predict karein", fields: [text("category", "Category"), num("originalWholesaleValue", "Wholesale value"), text("expiryDate", "Expiry date", "YYYY-MM-DD"), text("conditionGrade", "Condition grade", "A")] },
+    action: { method: "POST", path: "/api/ai-pricing-match/predict-price", button: "Price predict karein", fields: [text("category", "Category", "Grocery_FMCG"), text("stockType", "Stock type", "Near_Expiry"), num("originalWholesaleValue", "Wholesale value"), text("expiryDate", "Expiry date", "YYYY-MM-DD"), text("conditionGrade", "Condition grade", "Grade_A_Sealed")] },
   }),
   feature("ai-recommendations", "AI Recommendations", "Buyer/barter recommendations", "ai", "AR", {
     load: { method: "GET", path: "/api/ai-pricing-match/{listingId}/ai-recommendations", fields: [id("listingId", "Listing ID")] },

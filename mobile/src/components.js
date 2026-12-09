@@ -1,11 +1,12 @@
 import React from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { colors, getResponsiveLayout, layout } from "./theme";
 
 export function Screen({ children, style }) {
   const { width } = useWindowDimensions();
   const responsive = getResponsiveLayout(width);
-  return <View style={[styles.screen, { padding: responsive.screenPadding }, style]}><View style={[styles.screenInner, responsive.contentMaxWidth ? { maxWidth: responsive.contentMaxWidth, alignSelf: "center", width: "100%" } : null]}>{children}</View></View>;
+  return <SafeAreaView edges={["top"]} style={[styles.screen, { padding: responsive.screenPadding }, style]}><View style={[styles.screenInner, responsive.contentMaxWidth ? { maxWidth: responsive.contentMaxWidth, alignSelf: "center", width: "100%" } : null]}>{children}</View></SafeAreaView>;
 }
 
 export function Title({ children, subtitle }) {
@@ -113,9 +114,10 @@ export function SectionHeader({ title, subtitle }) {
   );
 }
 
-export function ErrorText({ message }) {
-  if (!message) return null;
-  return <Text style={styles.error}>{message}</Text>;
+export function ErrorText({ message, children }) {
+  const text = message || children;
+  if (!text) return null;
+  return <Text style={styles.error}>{text}</Text>;
 }
 
 const styles = StyleSheet.create({
@@ -184,7 +186,7 @@ const styles = StyleSheet.create({
   featureRow: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: "#fff", borderWidth: 1, borderColor: colors.border, borderRadius: layout.rowRadius, padding: 14, marginBottom: 10 },
   featureRowPressed: { opacity: 0.88, transform: [{ scale: 0.99 }] },
   featureIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: colors.emeraldLight, alignItems: "center", justifyContent: "center" },
-  featureIconText: { color: "#fff", fontSize: 13, fontWeight: "900" },
+  featureIconText: { color: colors.emerald, fontSize: 13, fontWeight: "900" },
   featureTextWrap: { flex: 1, minWidth: 0 },
   featureTitle: { color: colors.ink, fontSize: 15, fontWeight: "900" },
   featureSubtitle: { color: colors.muted, fontSize: 12, marginTop: 3, lineHeight: 16 },

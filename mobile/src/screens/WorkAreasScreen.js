@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, View } from "react-native";
 import { useAuth } from "../AuthContext";
 import { FeatureRow, Field, Screen, SectionHeader, Title } from "../components";
 import { WORK_AREA_GROUPS, visibleFeatures } from "../features";
+import { layout } from "../theme";
 
 export default function WorkAreasScreen({ navigation, route }) {
   const { user } = useAuth();

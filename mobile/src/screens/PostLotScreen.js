@@ -8,9 +8,9 @@ import { colors, layout } from "../theme";
 export default function PostLotScreen() {
   const [form, setForm] = useState({
     title: "",
-    category: "General",
+    category: "Grocery_FMCG",
     stockType: "Near_Expiry",
-    conditionGrade: "A",
+    conditionGrade: "Grade_A_Sealed",
     batchNumber: "",
     expiryDate: "2027-01-19",
     totalCartons: "10",
@@ -73,9 +73,9 @@ export default function PostLotScreen() {
         <Title subtitle="Deadstock ya near-expiry lot marketplace par lagayein.">Post a Lot</Title>
         <Card>
           <Field label="Title" value={form.title} onChangeText={set("title")} placeholder="Near-expiry biscuits lot" />
-          <Field label="Category" value={form.category} onChangeText={set("category")} placeholder="General, Grocery, Medical" />
-          <Field label="Stock type" value={form.stockType} onChangeText={set("stockType")} placeholder="Near_Expiry ya Deadstock" />
-          <Field label="Condition grade" value={form.conditionGrade} onChangeText={set("conditionGrade")} placeholder="A, B, C" />
+          <Field label="Category" value={form.category} onChangeText={set("category")} placeholder="Grocery_FMCG, Medical, Cosmetics, Garments, Electronics" />
+          <Field label="Stock type" value={form.stockType} onChangeText={set("stockType")} placeholder="Near_Expiry ya Dead_Stock" />
+          <Field label="Condition grade" value={form.conditionGrade} onChangeText={set("conditionGrade")} placeholder="Grade_A_Sealed / Grade_B_Minor_Box_Damage / Grade_C_Factory_Defect_OpenBox" />
           <Field label="Batch number" value={form.batchNumber} onChangeText={set("batchNumber")} placeholder="BATCH-001" />
           <Field label="Expiry date" value={form.expiryDate} onChangeText={set("expiryDate")} placeholder="YYYY-MM-DD" />
           <Field label="Total cartons" value={form.totalCartons} onChangeText={set("totalCartons")} keyboardType="number-pad" />

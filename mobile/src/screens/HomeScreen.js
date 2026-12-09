@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import * as Notifications from "expo-notifications";
+import Constants from "expo-constants";
 import { Platform, useWindowDimensions } from "react-native";
 import { api } from "../api";
 import { useAuth } from "../AuthContext";
@@ -32,7 +33,8 @@ export default function HomeScreen({ navigation }) {
     try {
       const permission = await Notifications.requestPermissionsAsync();
       if (!permission.granted) return;
-      const token = await Notifications.getExpoPushTokenAsync();
+      const projectId = Constants.expoConfig?.extra?.eas?.projectId;
+      const token = await Notifications.getExpoPushTokenAsync(projectId ? { projectId } : undefined);
       await api.registerDevice({ expoPushToken: token.data, platform: Platform.OS === "ios" ? "ios" : "android", appVersion: "1.0.0", deviceModel: "React_Native_Mobile" });
     } catch {
       // Push token registration is best-effort; in-app notifications still work.
@@ -81,10 +83,16 @@ export default function HomeScreen({ navigation }) {
         <FeatureRow icon="ST" title="Sale Modes & Trust" subtitle="Sale modes, claims, watchlist, donation aur net terms" onPress={() => navigation.navigate("More", { screen: "GapTools" })} />
 
         <SectionHeader title="Quick actions" subtitle="Roz ke important kaam ek tap par" />
-        <FeatureRow icon="PL" title="Post a Lot" subtitle="Naya deadstock ya near-expiry lot lagayein" onPress={() => openFeature("post-lot")} />
+        <FeatureRow icon="PL" title="Post a Lot" subtitle="Naya deadstock ya near-expiry lot lagayein" onPress={() => navigation.navigate("More", { screen: "PostLot" })} />
         <FeatureRow icon="LM" title="Live Marketplace" subtitle="Lots search aur bid/barter karein" onPress={() => navigation.navigate("Market")} />
-        <FeatureRow icon="DE" title="Deals" subtitle="Incoming aur outgoing proposals" onPress={() => navigation.navigate("Deals")} />
-        <FeatureRow icon="WL" title="Wallet" subtitle="Balance, top-up aur Pro plan" onPress={() => navigation.navigate("Wallet")} />
+        {user?.role === "admin" ? (
+          <FeatureRow icon="AD" title="Admin Control" subtitle="KYC, top-ups aur disputes manage karein" onPress={() => navigation.navigate("Admin")} />
+        ) : (
+          <>
+            <FeatureRow icon="DE" title="Deals" subtitle="Incoming aur outgoing proposals" onPress={() => navigation.navigate("Deals")} />
+            <FeatureRow icon="WL" title="Wallet" subtitle="Balance, top-up aur Pro plan" onPress={() => navigation.navigate("Wallet")} />
+          </>
+        )}
         <FeatureRow icon="QR" title="QR Scanner" subtitle="Gate-pass ya batch code verify karein" onPress={() => openFeature("qr-scan")} />
         <FeatureRow icon="TD" title="Trader Dashboard" subtitle="Web dashboard ki mobile copy" onPress={() => navigation.navigate("More", { screen: "TraderDashboard" })} />
         <FeatureRow icon="MH" title="Mandi Hub" subtitle="Web Mandi Hub ki mobile copy" onPress={() => navigation.navigate("More", { screen: "MandiHub" })} />
