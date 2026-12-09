@@ -10,6 +10,9 @@
 | :--- | :--- | :--- |
 | **Web Frontend** | Vercel (React + Vite) | https://stockgo-frontend.vercel.app |
 | **Backend API** | Railway (Node.js + Express + Socket.io) | https://stockgo-backend-production.up.railway.app |
+| **Mobile App (Android APK)** | Expo EAS Build (React Native) | https://expo.dev/artifacts/eas/cS8SrCr53qQnueE2xWkmT7DppIxvbMRCQ4Ix59r3FMc.apk |
+| **Expo Build & QR Install** | Expo EAS Dashboard | https://expo.dev/accounts/abdul-stockgos-team/projects/stockgo-mobile/builds/1e757d95-7f0a-409b-b362-a3d7168c3da5 |
+| **Expo Project** | Expo Dashboard | https://expo.dev/accounts/abdul-stockgos-team/projects/stockgo-mobile |
 | **Health Check** | Railway | https://stockgo-backend-production.up.railway.app/health |
 | **Readiness Check** | Railway + MongoDB Atlas | https://stockgo-backend-production.up.railway.app/ready |
 
