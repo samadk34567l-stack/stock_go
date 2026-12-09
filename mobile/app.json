@@ -2,6 +2,7 @@
   "expo": {
     "name": "StockGo",
     "slug": "stockgo-mobile",
+    "owner": "abdul-stockgos-team",
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "stockgo",
@@ -29,7 +30,16 @@
       ]
     },
     "extra": {
-      "apiUrl": "https://stockgo-backend-production.up.railway.app"
+      "apiUrl": "https://stockgo-backend-production.up.railway.app",
+      "eas": {
+        "projectId": "ee9311d1-1657-4f14-81a8-8730c4593b91"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/ee9311d1-1657-4f14-81a8-8730c4593b91"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
     },
     "plugins": [
       [
