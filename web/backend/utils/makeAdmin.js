@@ -19,7 +19,10 @@ if (!process.env.MONGO_URI) {
 
 (async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 15000 });
+    await mongoose.connect(process.env.MONGO_URI, {
+      dbName: process.env.MONGO_DB_NAME || "stockgo_db",
+      serverSelectionTimeoutMS: 15000,
+    });
     const user = await User.findOneAndUpdate(
       { email },
       { role: "admin", kycStatus: "Approved" },

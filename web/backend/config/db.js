@@ -30,13 +30,14 @@ const connectDB = async () => {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const conn = await mongoose.connect(process.env.MONGO_URI, {
+        dbName: process.env.MONGO_DB_NAME || "stockgo_db",
         maxPoolSize: 25,
         minPoolSize: 2,
         serverSelectionTimeoutMS: 15000,
         socketTimeoutMS: 45000,
       });
 
-      console.log(`MongoDB Connected Successfully: ${conn.connection.host}`);
+      console.log(`MongoDB Connected Successfully: ${conn.connection.host} (DB: ${conn.connection.name})`);
       return conn.connection;
     } catch (error) {
       console.error(`MongoDB Initial Connection Error (attempt ${attempt}/${maxAttempts}): ${error.message}`);
